@@ -1,4 +1,4 @@
-# NEON DRIVE — Neon Horizon (v3.0)
+# NEON DRIVE — Night City Ultimate (v4.0)
 
 Videojuego web de conducción cyberpunk. HTML, JavaScript y WebGL; modo 2D de compatibilidad. Sin instalación ni dependencias externas.
 
@@ -13,16 +13,18 @@ URL prevista: https://baztp.github.io/NEON-DRIVE/ (requiere GitHub Pages activo)
 - Street Rivals: tres oponentes autónomos con rutas de checkpoints, ranking y recompensas de 180–700 créditos según posición.
 - Interdistrital: nueve checkpoints en el mapa ampliado, 600 créditos por completar.
 - Persecución: dos patrullas autónomas, tres niveles de alerta; mantén distancia durante 12 segundos para escapar y conseguir 500 créditos.
+- Sprint nocturno: cinco checkpoints, 400 créditos al terminar (más bonificación de derrape).
+- Desafío de derrape: consigue 900 puntos en 60 segundos para ganar 450 créditos.
 
 ## Garaje
 
-Empieza con 250 créditos y VOLT GT. PHANTOM R cuesta 600 y APEX X 1400. Motor y nitro tienen tres niveles de mejora por modelo. Pintura, neón y llantas personalizables. El progreso se almacena localmente en el navegador, no en una cuenta online.
+Empieza con 250 créditos y VOLT GT. PHANTOM R cuesta 600, APEX X 1400, RAVEN SX 2200 y ZENITH R 3200. Motor y nitro tienen tres niveles de mejora por modelo. Pintura, neón y llantas personalizables. El progreso se almacena localmente en el navegador, no en una cuenta online.
 
 ## Conducción, daños y contratos
 
 - Inercia lateral, pérdida de agarre con lluvia y multiplicador de derrape.
 - Daños por impacto y reducción de velocidad máxima. Cinco talleres verdes: detente cerca y pulsa E o el botón de reparación. Coste: 1,5 créditos por punto de integridad perdido, redondeado hacia arriba.
-- Siete contratos de una sola recompensa y niveles de reputación persistentes.
+- Nueve contratos de una sola recompensa y niveles de reputación persistentes.
 
 ## Ciudad y gráficos
 
@@ -42,6 +44,15 @@ Empieza con 250 créditos y VOLT GT. PHANTOM R cuesta 600 y APEX X 1400. Motor y
 
 Controles táctiles incluidos; se recomienda orientación horizontal.
 
+## Edición 4.0
+
+- Ruedas animadas, detalles de carrocería y luces de frenado.
+- Paneles publicitarios animados, mobiliario y accesorios urbanos.
+- Audio procedural: motor, vibración, ruido de carretera y lluvia, sirenas. Actívalo con el botón SONIDO.
+- Calidad automática (reduce la resolución y la distancia de renderizado de tráfico si el rendimiento cae), alta y baja.
+- Interfaz renovada, corrección de color cinematográfica, viñeta y campo de visión dependiente de la velocidad. El botón CINE permite desactivar el efecto.
+- Conservación del garaje y del progreso de las versiones anteriores mediante migración del guardado local.
+
 ## Historial
 
 - 1.0: juego base.
@@ -56,9 +67,15 @@ Controles táctiles incluidos; se recomienda orientación horizontal.
 - 2.3: Damage Control.
 - 2.4: Night Contracts.
 - 3.0: Neon Horizon.
+- 3.1: Velocity Works.
+- 3.2: Digital District.
+- 3.3: Midnight Audio.
+- 3.4: Street Legends.
+- 3.5: Mobile Boost.
+- 4.0: Night City Ultimate.
 
 ## Publicación y pruebas
 
 Settings → Pages → Deploy from a branch → main → / (root) → Save. Archivo `.nojekyll` incluido.
 
-Se comprobó la sintaxis JavaScript y se simularon las API Canvas/WebGL para comprobar aceleración, compras, guardado, checkpoints, finalización de carreras, inercia lateral, daños, reparación, captura/escape y recompensas únicas de contratos. Las pruebas de eventos usaron estados controlados, no partidas completas conducidas manualmente. La compilación real de shaders, visualización y rendimiento requieren pruebas en navegadores/dispositivos compatibles.
+Se comprobó la sintaxis JavaScript y se simularon las API Canvas/WebGL para comprobar aceleración, compras, guardado, checkpoints, finalización de carreras, inercia lateral, daños, reparación, captura/escape y recompensas únicas de contratos. Las pruebas de eventos usaron estados controlados, no partidas completas conducidas manualmente. En 4.0 también se probaron con APIs simuladas la migración del garaje, compras y mejoras de los nuevos vehículos, el sprint, el desafío de derrape, el modo cinematográfico y la calidad automática. La compilación real de shaders, la salida de audio, la visualización y el rendimiento requieren pruebas en navegadores/dispositivos compatibles.
