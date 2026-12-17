@@ -1,14 +1,25 @@
-# NEON DRIVE — Neon Reflections (v1.2)
+# NEON DRIVE — Neon Afterdark (v2.0)
 
-Videojuego de conducción de estilo cyberpunk en JavaScript, HTML y WebGL, con modo 2D de compatibilidad. No requiere instalación ni dependencias externas.
+Videojuego web de conducción cyberpunk. HTML, JavaScript y WebGL; modo 2D de compatibilidad. Sin instalación ni dependencias externas.
 
-## Juego
+## Jugar
 
-- Exploración libre y contrarreloj con ocho checkpoints.
-- Tráfico, cinco colores de vehículo, nitro y récord local.
-- v1.1: lluvia activable, tres cámaras 3D, puntuación de derrape y efecto visual de nitro.
-- v1.2: carrocería deportiva poligonal, ruedas cilíndricas con llantas, alerón, faros y luces traseras proyectadas mediante shader, reflejos de neón aproximados en asfalto y selector de calidad.
-- Controles táctiles y teclado, incluido botón de derrape en móvil.
+URL prevista: https://baztp.github.io/NEON-DRIVE/ (requiere GitHub Pages activo). También puedes abrir `index.html` directamente.
+
+## Modos
+
+- Exploración libre: 50 créditos cada 500 metros recorridos.
+- Contrarreloj: ocho checkpoints, récord local y recompensas.
+- Street Rivals: tres oponentes autónomos con rutas de checkpoints, ranking y recompensas de 180–700 créditos según posición.
+- Interdistrital: nueve checkpoints en el mapa ampliado, 600 créditos por completar.
+
+## Garaje
+
+Empieza con 250 créditos y VOLT GT. PHANTOM R cuesta 600 y APEX X 1400. Motor y nitro tienen tres niveles de mejora por modelo. Pintura, neón y llantas personalizables. El progreso se almacena localmente en el navegador, no en una cuenta online.
+
+## Ciudad y gráficos
+
+64 manzanas, cinco distritos, tráfico, estructuras cubiertas transitables, lluvia, tres cámaras 3D, noche/amanecer, iluminación proyectada de faros, sombras de contacto aproximadas y selector de calidad. Los efectos no son reflejos físicos ni sombras dinámicas de motor AAA.
 
 | Tecla | Acción |
 | --- | --- |
@@ -21,10 +32,20 @@ Videojuego de conducción de estilo cyberpunk en JavaScript, HTML y WebGL, con m
 | R | Reiniciar |
 | Esc | Pausa |
 
-## Ejecutar
+Controles táctiles incluidos; se recomienda orientación horizontal.
 
-Abre `index.html` en un navegador moderno. Para publicar en GitHub Pages: Settings → Pages → Deploy from a branch → main → / (root) → Save.
+## Historial
 
-URL prevista: https://baztp.github.io/NEON-DRIVE/ (requiere activar GitHub Pages).
+- 1.0: juego base.
+- 1.1: Midnight Rain.
+- 1.2: Neon Reflections.
+- 1.3: Underground Garage.
+- 1.4: Street Rivals.
+- 1.5: Expanded City.
+- 2.0: Neon Afterdark.
 
-Los reflejos son una aproximación visual, no reflejos físicos en tiempo real. La versión 3D necesita validación visual en dispositivos con WebGL.
+## Publicación y pruebas
+
+Settings → Pages → Deploy from a branch → main → / (root) → Save. Archivo `.nojekyll` incluido.
+
+Se comprobó la sintaxis JavaScript y se simularon las API Canvas/WebGL para comprobar aceleración, compras, guardado, checkpoints y finalización de los rivales. La compilación real de shaders, visualización y rendimiento requieren pruebas en navegadores/dispositivos compatibles.
