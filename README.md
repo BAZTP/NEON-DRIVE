@@ -1,4 +1,4 @@
-# NEON DRIVE — Night City Ultimate (v4.0)
+# NEON DRIVE — Neon Noir (v4.3)
 
 Videojuego web de conducción cyberpunk. HTML, JavaScript y WebGL; modo 2D de compatibilidad. Sin instalación ni dependencias externas.
 
@@ -28,7 +28,7 @@ Empieza con 250 créditos y VOLT GT. PHANTOM R cuesta 600, APEX X 1400, RAVEN SX
 
 ## Ciudad y gráficos
 
-64 manzanas, cinco distritos, tráfico, estructuras cubiertas transitables, lluvia, tres cámaras 3D, noche/amanecer, iluminación proyectada de faros, sombras de contacto aproximadas y selector de calidad, materiales procedurales de asfalto y fachadas, quioscos iluminados y partículas de derrape/nitro/daño. Los efectos no son reflejos físicos ni sombras dinámicas de motor AAA.
+64 manzanas, cinco distritos, tráfico, estructuras cubiertas transitables, lluvia, tres cámaras 3D, noche/amanecer, iluminación proyectada de faros, sombras de contacto aproximadas y selector de calidad, materiales procedurales de asfalto y fachadas, quioscos iluminados y partículas de derrape/nitro/daño. Desde 4.1, los reflejos del pavimento se calculan mediante un renderizado planar adicional de la escena 3D; no equivalen a ray tracing ni a reflejos físicos completos de un motor AAA.
 
 | Tecla | Acción |
 | --- | --- |
@@ -53,6 +53,15 @@ Controles táctiles incluidos; se recomienda orientación horizontal.
 - Interfaz renovada, corrección de color cinematográfica, viñeta y campo de visión dependiente de la velocidad. El botón CINE permite desactivar el efecto.
 - Conservación del garaje y del progreso de las versiones anteriores mediante migración del guardado local.
 
+## Edición Neon Noir (4.1–4.3)
+
+- Reflejos planares en asfalto mojado de edificios, luces y vehículos, con variaciones procedurales de superficie.
+- Iluminación direccional basada en normales de superficie, pintura con reflejos especulares aproximados y cámara baja de persecución.
+- Fachadas y escaparates más detallados, letreros geométricos de neón y semáforos.
+- Velocímetro dinámico y minimapa circular, HUD más discreto.
+- Resplandor de pantalla (bloom) calculado mediante posprocesamiento; calidad alta y lluvia activan los reflejos, calidad alta y modo CINE activan el bloom. Los efectos costosos se omiten en calidad baja.
+- Conservación de los modos de juego y el progreso local.
+
 ## Historial
 
 - 1.0: juego base.
@@ -73,9 +82,12 @@ Controles táctiles incluidos; se recomienda orientación horizontal.
 - 3.4: Street Legends.
 - 3.5: Mobile Boost.
 - 4.0: Night City Ultimate.
+- 4.1: Neon Noir — reflejos planares, cámara e iluminación.
+- 4.2: Neon Noir — ciudad e interfaz renovadas.
+- 4.3: Neon Noir — bloom y optimización gráfica.
 
 ## Publicación y pruebas
 
 Settings → Pages → Deploy from a branch → main → / (root) → Save. Archivo `.nojekyll` incluido.
 
-Se comprobó la sintaxis JavaScript y se simularon las API Canvas/WebGL para comprobar aceleración, compras, guardado, checkpoints, finalización de carreras, inercia lateral, daños, reparación, captura/escape y recompensas únicas de contratos. Las pruebas de eventos usaron estados controlados, no partidas completas conducidas manualmente. En 4.0 también se probaron con APIs simuladas la migración del garaje, compras y mejoras de los nuevos vehículos, el sprint, el desafío de derrape, el modo cinematográfico y la calidad automática. La compilación real de shaders, la salida de audio, la visualización y el rendimiento requieren pruebas en navegadores/dispositivos compatibles.
+Se comprobó la sintaxis JavaScript y se simularon las API Canvas/WebGL para comprobar aceleración, compras, guardado, checkpoints, finalización de carreras, inercia lateral, daños, reparación, captura/escape y recompensas únicas de contratos. Las pruebas de eventos usaron estados controlados, no partidas completas conducidas manualmente. En 4.0 también se probaron con APIs simuladas la migración del garaje, compras y mejoras de los nuevos vehículos, el sprint, el desafío de derrape, el modo cinematográfico y la calidad automática. En 4.3 se comprobaron con API simuladas los pases de reflejos y posprocesamiento, los cambios de lluvia y cine, y cuatro modos de carrera. Los shaders nuevos de escena (con y sin normales derivadas) y bloom se compilaron y enlazaron en OpenGL ES con Mesa llvmpipe. Chromium de pruebas no habilitó WebGL; todavía se requiere comprobar el renderizado integral, audio y rendimiento en navegadores y dispositivos reales.
