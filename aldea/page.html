@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#182d32">
+<title>Ciudad de Naruto · Konoha</title>
+<style>
+*{box-sizing:border-box}body{margin:0;overflow:hidden;color:#fff9e9;background:#293f43;font-family:system-ui,sans-serif;user-select:none;overscroll-behavior:none}
+[hidden]{display:none!important}
+button{font:inherit;color:inherit;background:none;border:none;cursor:pointer;padding:0;touch-action:manipulation}
+button:focus-visible{outline:3px solid #ffba54;outline-offset:4px}
+button:hover{filter:brightness(1.12)}
+canvas{display:block}#world,#particles,#ui,#loading{position:fixed;inset:0;width:100%;height:100%}
+#world{cursor:grab;touch-action:none}#world:active{cursor:grabbing}
+#particles,#ui{pointer-events:none}
+#ui{padding:clamp(14px,2.6vw,42px);background:linear-gradient(#1127394d,transparent 21%,transparent 76%,#16203152);display:flex;flex-direction:column;justify-content:space-between}
+header,footer,nav,.identity,.controls,.bar,.indexItem,.where,.place{display:flex;align-items:center}
+header,footer,.bar{justify-content:space-between}
+header{align-items:flex-start}
+footer{align-items:flex-end}
+nav{gap:8px}nav button,.count,#helpBtn,#restore,.way,.lower,.controls,.where{background:#132d30df;box-shadow:0 4px 14px #1c162119;border:1px solid #fff5d739}
+button,dialog{pointer-events:auto}
+nav button,#restore,#helpBtn,.count,.where{border-radius:30px;display:flex;align-items:center;justify-content:center;gap:8px;padding:0 16px;height:44px;font-weight:740;font-size:13px;backdrop-filter:blur(8px)}
+.icon,nav .icon,#helpBtn,#restore{width:44px;padding:0}
+svg{display:block;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;width:21px;height:21px}
+.identity{gap:13px;text-shadow:0 2px 6px #03172b77}
+#seal{height:60px;width:48px;display:grid;place-content:center;font:900 26px Georgia,serif;background:#bd3723;color:#fff7d7;border:2px solid #fff2ce;box-shadow:inset 0 0 0 3px #bf3624,inset 0 0 0 4px #fff2ce,0 3px 7px #1f091333;transform:rotate(-5deg);border-radius:6px 4px 7px 3px}
+h1,h2,p{margin:0}h1{font:italic 900 clamp(30px,3.5vw,58px)/1 Georgia,serif;letter-spacing:-.055em}header small,.over{display:block;font:800 10px system-ui;letter-spacing:.235em;text-transform:uppercase;margin-top:5px}
+nav button:first-child,.major{color:#24363a;background:#fff5da;border:1px solid #fffaeb}
+nav button[aria-pressed=true]{background:#b53523;color:#fff4d6}
+#miniBtn{position:relative;border-radius:100%;padding:5px;border:2px solid #ffe9b7;background:#132c2e;box-shadow:0 4px 14px #0b202660;touch-action:manipulation}
+#mini{border-radius:100%;width:clamp(104px,11.7vw,167px);height:auto}
+#miniBtn span{position:absolute;bottom:-6px;background:#182f31;border-radius:14px;padding:4px 11px;left:50%;transform:translateX(-50%);color:#fff4d7;font-size:10px;letter-spacing:.15em;font-weight:800;white-space:nowrap}
+#miniBtn:hover{transform:scale(1.03)}
+.controls{position:absolute;left:50%;transform:translateX(-50%);padding:9px 18px;font-size:12px;gap:17px;border-radius:30px;white-space:nowrap}
+kbd{color:#ffdb98;font:800 12px system-ui;letter-spacing:.04em;margin-right:4px}
+#right{display:grid;gap:10px;justify-items:end}
+.count{color:#ffe5b0;font-size:13px}
+.where{align-items:center;font-size:13px;height:auto;max-width:330px;text-align:left;padding:10px 17px;gap:9px}
+.where svg{color:#ffb269;min-width:19px}
+#notice{position:absolute;left:50%;top:18%;transform:translateX(-50%);text-align:center;padding:13px 22px;background:#fff2d5;color:#462d20;border-radius:4px;box-shadow:0 6px 21px #32191f33;border-left:5px solid #c33d21;max-width:min(450px,87vw);font-weight:750;font-size:15px}
+#restore{position:fixed;right:15px;top:15px;color:white;opacity:.54}
+#loading{background:#1c3739;display:grid;place-items:center;z-index:4;text-align:center}
+#loading strong{font:italic bold 44px Georgia;display:block;margin-bottom:14px}
+#loading span{font-size:12px;letter-spacing:.08em}
+#stick{position:absolute;bottom:20px;left:22px;border-radius:50%;width:99px;height:99px;background:#132d3066;border:1px solid #ffffff94;pointer-events:auto;touch-action:none;display:none;place-items:center}
+#knob{width:45px;height:45px;border-radius:50%;background:#fff1cedb;border:2px solid white;box-shadow:0 2px 7px #131a2977}
+dialog{border:0;padding:0;background:#fff4da;color:#263631;border-radius:16px;width:min(900px,94vw);max-height:94dvh;box-shadow:0 20px 60px #15192355}
+dialog::backdrop{background:#081a21ac;backdrop-filter:blur(5px)}
+.bar{background:#19373a;color:#fff3da;padding:18px 25px;gap:20px}
+h2{font:italic bold 30px Georgia;letter-spacing:-.03em}
+.bar .over{font-size:9px;color:#ffcf8c;margin-bottom:4px}
+.close{font-size:24px;border:1px solid #fff7;width:36px;height:36px;flex-shrink:0;border-radius:50%}
+#atlasContent{display:grid;grid-template-columns:1.55fr 1fr;gap:8px;padding:18px}
+#plan{width:100%;height:auto;touch-action:manipulation;cursor:crosshair}
+#legend{font-size:12px;text-align:center;color:#645748;padding:7px 0}
+#list{max-height:min(58vh,431px);overflow-y:auto;scrollbar-width:thin}
+.indexItem{width:100%;border-bottom:1px solid #20363722;padding:9px;gap:11px;text-align:left;font-size:14px;font-weight:600;border-radius:4px}
+.indexItem span{width:24px;display:grid;place-items:center;background:#ebdcc0;color:#544934;border-radius:50%;font:900 12px system-ui;height:24px}
+.indexItem.visited span{background:#317056;color:white}
+.indexItem.active{background:#bc3a25;color:#fff}
+.indexItem.active span{color:#bc3a25;background:#fff4da}
+#detail{padding:13px 10px 4px;font-size:13px;line-height:1.5}
+#detail b{font:700 19px Georgia;display:block;margin-bottom:4px}
+.actions{display:flex;gap:8px}
+#guideStop{display:flex;align-items:center;gap:8px;max-width:min(350px,60vw);color:#fff7dc;background:#07535af5;border:1px solid #fff5ce99;padding:8px 12px;border-radius:24px;font-size:13px;font-weight:700}
+#guideArrow{font:bold 22px/1 system-ui;color:#ffd178}
+#guide,#visit{margin-top:12px;background:#19373a;color:white;width:100%;padding:12px;font-size:14px;font-weight:800;border-radius:8px}
+#guide{background:#f4e2bc;color:#153a3b;border:1px solid #98734a75}
+#help{width:min(450px,94vw)}
+.guide{padding:18px 26px 26px;line-height:1.6;font-size:14px}
+.guide p{margin:10px 0}.guide b{color:#ae341e}
+@media(pointer:coarse),(max-width:800px){
+ .controls{display:none}#stick{display:grid}#ui{padding:15px}
+ #miniBtn{position:absolute;bottom:141px;left:20px}
+ #mini{width:81px}#miniBtn span{font-size:9px}
+ #right{margin-left:auto}.identity{gap:8px}#seal{height:46px;width:36px;font-size:20px}
+ nav{gap:6px}nav button,.count,.where,#helpBtn,#restore{font-size:12px;height:38px;padding:0 11px}nav .icon,#helpBtn,#restore{width:38px;padding:0}
+ #notice{font-size:13px;min-width:215px}
+}
+@media(max-width:680px){
+ #atlasContent{display:block;padding:12px}#list{display:grid;grid-template-columns:1fr 1fr;max-height:155px}
+ .indexItem{padding:5px;font-size:11px;gap:4px}.indexItem span{width:20px;height:20px;font-size:10px;flex-shrink:0}
+ #plan{max-height:38vh;width:auto;max-width:100%;margin:auto}
+ .bar{padding:10px 16px}h2{font-size:24px}
+ #detail{font-size:12px;padding:7px 0}#guide,#visit{margin-top:8px}#guideStop{font-size:11px;gap:6px;padding:7px 10px}
+ .identity small{display:none}h1{font-size:26px}
+ nav button span{display:none}nav button{width:36px;justify-content:center;padding:0}
+ #ui{padding:11px}
+ nav{gap:4px}nav .icon{width:36px}
+ .where{max-width:185px}#notice{top:15%}
+}
+@media(min-width:375px) and (max-width:680px){
+ #fly{padding:0 10px;width:auto;font-size:11px;gap:5px}
+ #cameraName{display:inline}
+}
+@media(max-height:520px){
+ .bar{padding:9px 16px}.bar .over{display:none}#list{max-height:145px}
+ #miniBtn{left:24px;bottom:126px}#mini{width:63px}#stick{height:80px;width:80px;bottom:19px}
+ #ui{padding:11px}#notice{top:21%;padding:8px 14px}
+ #atlasContent{grid-template-columns:1fr 1.2fr;padding:9px}#plan{max-height:68dvh;width:auto;max-width:100%;margin:auto}
+ .indexItem{font-size:12px;padding:6px}#detail{padding:6px;font-size:11px}#guide,#visit{margin-top:5px}
+}
+#leave,#action{background:#fff2cb;color:#263633;font-weight:800;display:flex;align-items:center;gap:8px;padding:0 15px;height:44px;border-radius:24px;font-size:13px;border:1px solid #fff5dccc;box-shadow:0 3px 18px #32171130}
+#action{background:#b83a24;color:#fff8e6}
+#action.hint{background:#1a393bdf;color:#fff2c9}
+#action kbd{color:inherit;border:1px solid #fff9;padding:1px 6px;border-radius:5px}
+#enterMap{color:white;background:#b83a24;border-radius:8px;font-size:14px;font-weight:800;margin-top:12px;padding:0 12px}
+.actions button{flex:1;min-width:0}
+.indexItem.indoor::after{margin-left:auto;content:'◆';color:#aa5623;font-size:13px}
+.indexItem.found::after{content:'✓';color:#246144}
+.indexItem.active::after{color:#fff4d4}
+@media(pointer:coarse),(max-width:800px){
+ #leave,#action{height:38px;font-size:12px;padding:0 11px}
+ #action kbd{display:none}
+ #action{max-width:58vw;line-height:1.2}
+ #right{gap:6px}
+}
+@media(max-width:680px){
+ #enterMap{margin-top:8px}
+ .actions button,#enterMap{font-size:12px;padding-left:6px;padding-right:6px}
+ #leave{width:auto;gap:5px}
+ .bar .over{font-size:8px;letter-spacing:.12em}
+}
+@media(max-width:365px){#leave svg{display:none}#leave{padding:0 8px}}
+@media(max-height:520px){#enterMap{margin-top:5px}}
+#openAlbum{margin-left:auto;font-weight:750;font-size:12px;text-align:center;background:#fff1cf;color:#253335;border-radius:30px;padding:10px 15px;white-space:nowrap}
+#openAlbum span:first-child{color:#b63f26}
+#album{max-width:565px}
+#keepsakes{padding:5px 22px 12px}
+.gift{display:flex;align-items:center;text-align:left;width:100%;gap:15px;padding:13px 5px;border-bottom:1px solid #a6785133}
+.gift:last-child{border:0}
+.gift:hover{background:#ecd0a2;filter:none}
+.gift .stamp{width:46px;flex-shrink:0;height:54px;border:1px dashed #856944;color:#916d44;display:grid;place-items:center;font:700 24px Georgia,serif;border-radius:6px}
+.gift.collected .stamp{border:3px double #fbe8b9;background:#b63723;color:#fff3cf;transform:rotate(-4deg);box-shadow:0 2px 5px #44231044}
+.gift b{display:block;color:#163d41;font:700 19px Georgia;margin-bottom:4px}
+.gift small{color:#705335;font-size:12px;line-height:1.42;display:block}
+.gift span:last-child{flex-shrink:0;color:#88351e;margin-left:auto;font-size:12px;font-weight:700}
+@media(max-width:680px){
+ #openAlbum{font-size:11px;padding:8px 9px}
+ #atlas .bar{gap:7px;padding:11px}#atlas .over{letter-spacing:.06em;font-size:8px}
+ #atlas h2{font-size:clamp(17px,5vw,23px)}
+ #keepsakes{padding:3px 10px 8px}.gift{gap:10px;padding:12px 6px}.gift b{font-size:16px}
+ .gift .stamp{width:36px;height:47px;font-size:20px}.gift small{font-size:11px}
+}
+@media(max-width:370px){#openAlbum span:first-child{display:none}#openAlbum{white-space:normal;max-width:84px}}
+#speak{display:flex;align-items:center;gap:7px;color:#102f36;background:#ffedbc;box-shadow:0 3px 12px #37131740;border:1px solid #fff7e2;padding:0 15px;border-radius:32px;height:44px;font-size:13px;font-weight:780}
+#speak kbd{border:1px solid #855e344a;padding:1px 5px;border-radius:5px;color:#903a20}
+#dialogue{width:min(566px,93vw);padding:18px 23px 20px;position:fixed;inset:auto 0 max(3.5dvh,14px);margin:0 auto;background:linear-gradient(112deg,#fff6dc,#ffedc8);border:1px solid #ffe4ac;box-shadow:0 10px 60px #33180e55}
+#dialogue::backdrop{backdrop-filter:none;background:linear-gradient(transparent 46%,#18272159)}
+body:has(#dialogue[open]) #ui{visibility:hidden}
+#introduce,#answers{display:flex;align-items:center;gap:12px}
+#sealTalk{width:34px;height:39px;display:grid;place-items:center;background:#bd4025;color:white;font:700 20px Georgia;border:3px double #ffdf9e;border-radius:5px;transform:rotate(-4deg)}
+#speaker{font-size:25px;line-height:1}
+#job{display:block;font-size:10px;letter-spacing:.14em;text-transform:uppercase;font-weight:750;color:#923b22;margin-top:3px}
+#message{font-size:15px;margin:11px 0 14px;line-height:1.46}
+#answers{justify-content:flex-end;gap:8px}
+#answers button{border-radius:8px;padding:11px 17px;font-size:13px;font-weight:760}
+#goodbye{background:#eed7a9;color:#422e1b}
+#ask{background:#18383c;color:#fff6de}
+@media(pointer:coarse),(max-width:800px){
+ #speak{font-size:12px;padding:0 10px;height:38px;max-width:58vw}
+ #speak kbd{display:none}
+ #dialogue{padding:13px 16px}#message{font-size:14px}
+ #answers button{padding:10px;font-size:12px}
+}
+@media(max-height:510px){
+ #dialogue{bottom:8px;width:min(93vw,690px);padding:9px 14px}
+ #speaker{font-size:20px}#message{margin:6px 0;font-size:13px}
+ #answers button{padding:8px 14px}
+ #sealTalk{height:33px}#speak{height:34px}
+}
+</style></head>
+<body>
+<canvas id="world" aria-label="Recorrido en tres dimensiones por Konoha"></canvas>
+<canvas id="particles" aria-hidden="true"></canvas>
+<div id="ui">
+<header>
+<div class="identity"><div id="seal">葉</div><div><h1>Konoha</h1><small>Aldea de la Hoja</small></div></div>
+<nav>
+<button id="fly" title="Cambiar entre vista aérea y a pie (V)" aria-label="Cambiar vista"><svg viewBox="0 0 24 24"><path d="m12 3 10 5-10 5-10-5zM2 12l10 5 10-5M2 16l10 5 10-5"/></svg><span id="cameraName">A pie</span></button>
+<button hidden id="leave" title="Volver a la calle (Esc)" aria-label="Volver a la calle"><svg viewBox="0 0 24 24"><path d="M13 8V4H3v16h10v-4m-3-4h11m-4-4 4 4-4 4"/></svg>Salir</button>
+<button id="sun" class="icon" aria-label="Cambiar la luz" title="Día o atardecer (L)" aria-pressed="false"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button>
+<button id="hide" class="icon" aria-label="Ocultar interfaz" title="Ocultar interfaz (H)"><svg viewBox="0 0 24 24"><path d="M3 9V4h5m8 0h5v5M3 15v5h5m8 0h5v-5"/><circle cx="12" cy="12" r="3"/></svg></button>
+<button id="helpBtn" aria-label="Controles" title="Controles y ayuda">?</button>
+</nav></header>
+<footer>
+<button id="miniBtn" title="Abrir mapa y explorar interiores (M)" aria-label="Abrir mapa y explorar interiores"><canvas id="mini" width="300" height="300"></canvas><span id="miniLabel">MAPA</span></button>
+<div class="controls"><span><kbd>W A S D</kbd> Moverte</span><span>Arrastra para mirar</span><span><kbd>M</kbd> Mapa e interiores</span></div>
+<div id="right"><button hidden id="speak"><kbd>T</kbd><svg viewBox="0 0 24 24"><path d="M4 16.2A7.9 7.9 0 0 1 2 11C2 6 6 3 12 3s10 3 10 8-4 8-10 8a12 12 0 0 1-4.4-.8L3 21Z"/><path d="M8 10h8M8 13h4"/></svg><span id="speakName"></span></button><button hidden id="action"><kbd>F</kbd><span id="actionText"></span></button><button hidden id="guideStop" title="Cancelar ruta" aria-label="Cancelar ruta"><span id="guideArrow">↑</span><span id="guideText"></span> ×</button><button id="stamps" class="count">0 / 10 sellos</button><button id="current" class="where"><svg viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><span id="address">Avenida central</span></button></div>
+</footer>
+<div id="stick" role="group" aria-label="Palanca para moverte"><div id="knob"></div></div>
+<div id="notice" role="status" hidden></div>
+</div>
+<button id="restore" aria-label="Mostrar interfaz" hidden>↩</button>
+<dialog id="atlas" aria-labelledby="mapTitle">
+<div class="bar"><div><div class="over" id="score">CUADERNO DE VIAJE</div><h2 id="mapTitle">Mapa de Konoha</h2></div><button id="openAlbum" aria-label="Ver mis recuerdos"><span aria-hidden="true">◆</span> <span id="albumCount"></span></button><button class="close" aria-label="Cerrar mapa">×</button></div>
+<div id="atlasContent">
+<div><canvas id="plan" width="760" height="760" aria-label="Mapa con diez destinos numerados"></canvas><div id="legend">▲ Tu posición　 ● Visitado　 ◆ Interior</div></div>
+<div><div id="list"></div><div id="detail" aria-live="polite"><b id="destTitle"></b><p id="note"></p><div class="actions"><button id="guide">Guiarme</button><button id="visit">Viajar aquí →</button><button hidden id="enterMap">Entrar</button></div></div></div>
+</div>
+</dialog>
+<dialog id="album" aria-labelledby="albumTitle">
+<div class="bar"><div><div class="over" id="albumScore"></div><h2 id="albumTitle">Mis recuerdos</h2></div><button class="close" aria-label="Cerrar recuerdos">×</button></div>
+<div id="keepsakes"></div>
+</dialog>
+<dialog id="dialogue" aria-labelledby="speaker" aria-describedby="message">
+  <div id="introduce"><span id="sealTalk" aria-hidden="true">話</span><div><h2 id="speaker"></h2><small id="job"></small></div></div>
+  <p id="message"></p>
+  <div id="answers"><button id="goodbye">Gracias</button><button id="ask"></button></div>
+</dialog>
+<dialog id="help" aria-labelledby="helpTitle">
+<div class="bar"><h2 id="helpTitle">Cómo explorar</h2><button class="close" aria-label="Cerrar ayuda">×</button></div>
+<div class="guide">
+<p><b>Camina</b> con WASD o las flechas. Mantén Mayús para correr. Arrastra para mirar o usa Q y E para girar. En móvil, usa el círculo izquierdo y desliza con la otra mano.</p>
+<p><b>V · Cambiar vista.</b> Sobrevuela los tejados o baja a la calle. La rueda del ratón regula la altura en vuelo. Usa R para volver a la panorámica inicial.</p>
+<p><b>M · Mapa.</b> Elige un destino. Pulsa «Guiarme» para seguir la línea del minimapa o «Viajar aquí» para ir directamente. Toca la indicación de distancia para cancelar la ruta. Visita los diez lugares a pie para reunir los sellos del cuaderno.</p>
+<p><b>T · Conversar.</b> A pie, mira hacia un vecino y toca «Hablar» o pulsa T. Puedes pedir una ruta, escuchar una pista o despedirte con Esc. Los puntos azules del minimapa señalan personas.</p>
+<p><b>F · Interactuar.</b> En los cinco destinos con rombo puedes entrar desde el mapa o a pie. Dentro, busca el rombo dorado en el plano y acércate al recuerdo. Pulsa F o toca el botón para recogerlo. Sal por la puerta o pulsa Esc.</p>
+<p><b>L · Luz.</b> Alterna entre el día y el atardecer. Pulsa H para ocultar los controles y vuelve a pulsarla para recuperarlos.</p>
+<p>Interpretación original de la aldea. Los sellos y recuerdos se guardan en este navegador si admite almacenamiento local.</p>
+</div></dialog>
+<div id="loading"><div><strong>Konoha</strong><span id="status">Preparando la aldea…</span></div></div>
+<script>
+(()=>{'use strict';
+/*TOUR*/
+})();
+</script></body></html>

@@ -1,0 +1,33 @@
+#menu{display:grid;grid-template-columns:1fr clamp(365px,31vw,470px);background:#080d10;padding:0;align-items:stretch;color:white;touch-action:pan-y}
+#studio{position:relative;overflow:hidden;background:#030709}
+#portrait{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:110%;mask-image:linear-gradient(transparent,#000 15%,#000 78%,transparent)}
+#studio header,#studio footer{position:absolute;left:5%;font:1000 italic clamp(24px,3vw,56px)/1 system-ui;letter-spacing:-.07em;text-shadow:0 3px 15px black}
+#studio header{top:5%}
+#studio em,#garageCredits,#bay{color:#64ffec}
+#studio footer{bottom:6%}
+#bay{display:block;font:700 11px monospace;letter-spacing:.22em;margin-bottom:9px}
+#modelName{font-size:1.65em}
+#menu .menuinner{padding:clamp(16px,2vw,34px);max-height:100dvh;width:100%;max-width:none;border:0;border-left:1px solid #294047;border-radius:0;background:linear-gradient(150deg,#12252b,#080e13 65%);display:flex;flex-direction:column;gap:22px;text-align:left;overflow:auto}
+#menu nav{display:flex;justify-content:space-between;border-bottom:1px solid #ffffff24}
+#menu nav button{background:none;border:0;border-bottom:3px solid transparent;color:#a0b2bd;font:800 12px system-ui;padding:14px 0;border-radius:0}
+#menu nav [aria-pressed=true]{color:#64ffec;border-color:currentColor}
+#menu .garage{padding:0;background:none;border:0;font-size:14px}
+#menu .line{margin:14px 0;justify-content:space-between}
+#menu .garage button,#menu select,#menu .alt{border:1px solid #ffffff29;background:#18262e;color:white;border-radius:3px;padding:11px 7px;font:700 11px system-ui}
+#menu select{flex:auto}
+#menu .garage button{flex:1}
+#menu small,#menu .sub{color:#bdced4;font-size:11px}
+#menu .sub{margin-top:26px;letter-spacing:.16em}
+#menu .swatches button{flex:1;height:35px;border-radius:2px}
+#menu .sel{outline:1px solid white;outline-offset:3px}
+#menu .launch{margin-top:auto;padding-top:12px}
+#menu .launch button,#events button{display:block;width:100%;margin:8px 0;padding:14px;font:900 italic 14px system-ui;letter-spacing:.06em;border-radius:2px}
+#menu .start{background:#64ffec;color:#071314;box-shadow:none;border:0}
+#menu button:enabled:hover{filter:brightness(1.3)}
+@media(max-width:760px),(max-aspect-ratio:1/1){
+ #menu{display:block}
+ #studio{height:68vw}
+ #menu .menuinner{max-height:none;gap:8px;border:0}
+ #modelName{font-size:8vw}
+ #bay{font-size:9px;margin-bottom:3px}
+}

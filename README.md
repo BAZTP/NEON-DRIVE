@@ -1,13 +1,46 @@
-# NEON DRIVE — Neon Noir (v4.3)
+# Astra · NEON DRIVE y Konoha
 
-Videojuego web de conducción cyberpunk. HTML, JavaScript y WebGL; modo 2D de compatibilidad. Sin instalación ni dependencias externas.
+[Elegir juego](https://baztp.github.io/NEON-DRIVE/) · [Conducir en NEON DRIVE](https://baztp.github.io/NEON-DRIVE/aurora.html) · [Explorar Konoha](https://baztp.github.io/NEON-DRIVE/Ciudad%20de%20Naruto.html) · [Vídeos y descargas](https://github.com/BAZTP/NEON-DRIVE/releases)
 
-## Jugar
+Astra reúne dos experiencias 3D independientes en HTML, JavaScript y WebGL. Abre la portada para elegir un juego o usa los enlaces directos. Ambos ofrecen controles táctiles y guardan el progreso en el navegador si permite el almacenamiento local.
 
-URL prevista: https://baztp.github.io/NEON-DRIVE/ (requiere GitHub Pages activo). También puedes abrir `index.html` directamente.
+## Ejecución local
+
+Desde la raíz del repositorio, ejecuta `python3 -m http.server 3000` y abre [localhost:3000](http://localhost:3000/) en un navegador con WebGL. La portada está en `index.html`.
+
+- **NEON DRIVE** usa `aurora.html`, los archivos JS, CSS y WebP de la raíz y las texturas de `assets/`. Para jugar sin servidor, ejecuta `python3 package_game.py` y abre `NEON-DRIVE.html`.
+- **Konoha** incluye todo en `Ciudad de Naruto.html`. Para regenerarlo después de editar los archivos de `aldea/`, ejecuta `python3 aldea/build.py`.
+
+## Konoha
+
+Sobrevuela la aldea o recorre sus diez destinos a pie. Hay 25 vecinos con quienes conversar, cinco interiores y cinco recuerdos que puedes coleccionar. Prueba a pedirle a Noa que te guíe hasta Ichiraku.
+
+| Control | Acción |
+| --- | --- |
+| WASD o flechas | Moverte, con Mayús para correr |
+| Arrastrar o Q / E | Mirar alrededor |
+| V | Alternar entre vuelo y paseo |
+| M | Abrir el mapa, pedir una ruta o viajar |
+| T | Hablar con un vecino cercano |
+| F | Entrar en un edificio o recoger un recuerdo |
+| Esc | Cerrar una conversación o salir del edificio |
+| L | Alternar entre día y atardecer |
+
+En móvil, usa la palanca izquierda y desliza con la otra mano para mirar.
+
+## NEON DRIVE
+
+Conduce de noche por la ciudad, personaliza tu coche en el garaje o compite en el Circuito Aurora. El juego incluye un modo 2D de compatibilidad.
+
+## Bahía Aurora y GPS
+
+Desde **Mundo abierto**, pulsa **M** o toca el minimapa. El mapa detiene la conducción y el reloj. Elige **Bahía Aurora**, **Taller cercano** o un cruce de calles y pulsa **Volver** para seguir la línea amarilla. El GPS recalcula si te desvías. **Borrar ruta** cancela el destino. Durante una carrera, el mapa conserva los puntos de control del evento.
+
+Al norte de Skyline, tres puentes iluminados conectan ocho manzanas nuevas con la ciudad. La ampliación suma 2.294 metros de calles y puentes. La red de 99 cruces tiene 12,95 km de vías en total. En la bahía encontrarás una noria, hoteles, grúas y un taller.
 
 ## Modos
 
+- **Eventos → Circuito Aurora** recorre los tres puentes en 1.626 metros con nueve puntos de control. El premio base es de 750 CR por finalización. El contrato de la primera llegada a meta añade 300 CR y 150 RP.
 - Exploración libre: 50 créditos cada 500 metros recorridos.
 - Contrarreloj: ocho checkpoints, récord local y recompensas.
 - Street Rivals: tres oponentes autónomos con rutas de checkpoints, ranking y recompensas de 180–700 créditos según posición.
@@ -23,12 +56,16 @@ Empieza con 250 créditos y VOLT GT. PHANTOM R cuesta 600, APEX X 1400, RAVEN SX
 ## Conducción, daños y contratos
 
 - Inercia lateral, pérdida de agarre con lluvia y multiplicador de derrape.
-- Daños por impacto y reducción de velocidad máxima. Cinco talleres verdes: detente cerca y pulsa E o el botón de reparación. Coste: 1,5 créditos por punto de integridad perdido, redondeado hacia arriba.
-- Nueve contratos de una sola recompensa y niveles de reputación persistentes.
+- Daños por impacto y reducción de velocidad máxima. Hay seis talleres verdes. Para reparar, detente cerca y pulsa E o el botón de reparación. Coste: 1,5 créditos por punto de integridad perdido, redondeado hacia arriba.
+- Diez contratos de una sola recompensa y niveles de reputación persistentes.
 
 ## Ciudad y gráficos
 
-64 manzanas, cinco distritos, tráfico, estructuras cubiertas transitables, lluvia, tres cámaras 3D, noche/amanecer, iluminación proyectada de faros, sombras de contacto aproximadas y selector de calidad, materiales procedurales de asfalto y fachadas, quioscos iluminados y partículas de derrape/nitro/daño. Desde 4.1, los reflejos del pavimento se calculan mediante un renderizado planar adicional de la escena 3D; no equivalen a ray tracing ni a reflejos físicos completos de un motor AAA.
+El garaje utiliza imágenes de presentación. Al conducir, WebGL dibuja una carrocería paramétrica con piezas y proporciones según el modelo, ruedas animadas, pintura, cristales, luces de freno y escapes. El acabado de la pintura aproxima los reflejos de la ciudad con texturas de entorno. Los reflejos de la carretera mojada se calculan con una segunda vista de la escena.
+
+Las 72 manzanas tienen escaparates, torres, pasos elevados, semáforos y letreros. Los cuatro atlas de texturas y las cinco imágenes del garaje se generaron para el juego. Las texturas se cargan desde el propio proyecto. El juego no requiere recursos de terceros en tiempo de ejecución.
+
+Para ver todos los efectos, abre el botón de ajustes junto a pausa y selecciona **Calidad alta**, **Lluvia ON**, **Noche** y **Cine ON**. El modo automático puede reducir la resolución de los reflejos y desactivar el resplandor y el desenfoque periférico si cae la velocidad de renderizado. En calidad baja se omite el pase de reflejos.
 
 | Tecla | Acción |
 | --- | --- |
@@ -37,7 +74,9 @@ Empieza con 250 créditos y VOLT GT. PHANTOM R cuesta 600, APEX X 1400, RAVEN SX
 | A / D o flechas | Girar |
 | Shift | Nitro |
 | Espacio | Freno de mano |
-| C | Cambiar cámara 3D |
+| C | Alternar vista de persecución, elevada, baja y trasera en diagonal |
+| M | Abrir o cerrar el mapa y el GPS |
+| H | Ocultar o mostrar la interfaz de conducción |
 | E | Reparar en un taller |
 | R | Reiniciar |
 | Esc | Pausa |
@@ -86,8 +125,18 @@ Controles táctiles incluidos; se recomienda orientación horizontal.
 - 4.2: Neon Noir — ciudad e interfaz renovadas.
 - 4.3: Neon Noir — bloom y optimización gráfica.
 
+## Validaciones
+
+Ejecuta estas comprobaciones desde la carpeta del proyecto.
+
+- `node --test tests/world.test.js` requiere Node.js 18 o superior. Comprueba las rutas de carrera, las conexiones entre los 99 cruces, los límites del agua, los seis talleres y la recuperación de datos del garaje.
+- `python3 tests/drive.py` requiere Playwright para Python y Chromium en el PATH. El piloto automático usa la física del juego con el modo 2D. Completa el circuito dos veces y comprueba las recompensas, la recarga del progreso, los controles táctiles, los datos dañados y el inicio de los ocho modos.
+- `python3 tests/webgl.py` usa los mismos requisitos para comprobar en Chromium el renderizado WebGL por software y la apertura del mapa. La prueba carga la versión web desde los archivos locales.
+- `node aldea/paths.cjs` simula 100 rutas en Konoha y comprueba los cinco interiores, las colisiones y la colección de recuerdos.
+- `python3 tests/portal.py` usa Playwright y Chromium para entrar en ambos juegos desde la portada y comprobar el mapa y las conversaciones de Konoha en escritorio y con emulación táctil.
+
 ## Publicación y pruebas
 
 Settings → Pages → Deploy from a branch → main → / (root) → Save. Archivo `.nojekyll` incluido.
 
-Se comprobó la sintaxis JavaScript y se simularon las API Canvas/WebGL para comprobar aceleración, compras, guardado, checkpoints, finalización de carreras, inercia lateral, daños, reparación, captura/escape y recompensas únicas de contratos. Las pruebas de eventos usaron estados controlados, no partidas completas conducidas manualmente. En 4.0 también se probaron con APIs simuladas la migración del garaje, compras y mejoras de los nuevos vehículos, el sprint, el desafío de derrape, el modo cinematográfico y la calidad automática. En 4.3 se comprobaron con API simuladas los pases de reflejos y posprocesamiento, los cambios de lluvia y cine, y cuatro modos de carrera. Los shaders nuevos de escena (con y sin normales derivadas) y bloom se compilaron y enlazaron en OpenGL ES con Mesa llvmpipe. Chromium de pruebas no habilitó WebGL; todavía se requiere comprobar el renderizado integral, audio y rendimiento en navegadores y dispositivos reales.
+Se comprobó la sintaxis JavaScript y se simularon las API Canvas/WebGL para comprobar aceleración, compras, guardado, checkpoints, finalización de carreras, inercia lateral, daños, reparación, captura/escape y recompensas únicas de contratos. Las pruebas de eventos usaron estados controlados, no partidas completas conducidas manualmente. En 4.0 también se probaron con APIs simuladas la migración del garaje, compras y mejoras de los nuevos vehículos, el sprint, el desafío de derrape, el modo cinematográfico y la calidad automática. En 4.3 se comprobaron con API simuladas los pases de reflejos y posprocesamiento, los cambios de lluvia y cine, y cuatro modos de carrera. Los shaders nuevos de escena (con y sin normales derivadas) y bloom se compilaron y enlazaron en OpenGL ES con Mesa llvmpipe. En la edición Night City se probó la conducción en Chromium con WebGL por software (SwiftShader). El rendimiento en GPU física y móviles reales queda por medir.
