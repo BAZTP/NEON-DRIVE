@@ -1,0 +1,17 @@
+¿Cuánto puede caber en un solo archivo HTML?
+
+Preparé dos experiencias 3D que se abren en el navegador. Cada una lleva dentro su código y sus texturas.
+
+En NEON DRIVE se puede recorrer una ciudad de noche, conducir bajo la lluvia y cruzar los tres puentes del Circuito Aurora. Para reflejar las luces de la ciudad en el asfalto, el motor WebGL calcula una segunda vista de la escena.
+
+En Konoha, mi interpretación de la aldea de Naruto, se puede pasar de una vista aérea a un paseo por el mercado. Hay 25 vecinos con quienes conversar. Si le pides indicaciones a Noa, su consejo se convierte en una ruta hasta Ichiraku.
+
+Uno de los retos fue conseguir que la guía funcionara entre árboles, bancos y puentes. Al simular los recorridos, detecté que la flecha podía quedarse apuntando a una esquina que el jugador acababa de pasar. Ajusté el margen de paso y volví a probar las 100 rutas.
+
+Desarrollé los proyectos en un entorno Linux en la nube, con asistencia de OpenAI Codex. Usé JavaScript y WebGL, y validé el funcionamiento con Node.js, Chromium y Playwright.
+
+Astra es el título de esta demo. Las imágenes del vídeo son capturas de los proyectos en funcionamiento.
+
+¿Qué probarías primero, conducir por Bahía Aurora o explorar la aldea a pie?
+
+#WebGL #JavaScript #IA #GameDev #OpenAI
